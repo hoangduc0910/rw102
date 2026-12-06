@@ -1,7 +1,7 @@
-package backend;
+package com.backend;
 
-import entity.Department;
-import utils.JDBCUtils;
+import com.entity.Department;
+import com.utils.JDBCUtils;
 
 import java.sql.*;
 import java.util.ArrayList;

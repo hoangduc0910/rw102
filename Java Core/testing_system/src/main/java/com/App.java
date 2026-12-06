@@ -1,4 +1,4 @@
-package org.com;
+package com;
 
 /**
  * Hello world!

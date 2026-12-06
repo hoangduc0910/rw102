@@ -1,10 +1,9 @@
-package backend.service.impl;
+package com.backend.service.impl;
 
-import backend.IQLDepartment;
-import backend.repository.IQLDepartmentRepository;
-import backend.repository.impl.QLDepartmentRepositoryImpl;
-import backend.service.IQLDepartmentService;
-import entity.Department;
+import com.backend.repository.IQLDepartmentRepository;
+import com.backend.repository.impl.QLDepartmentRepositoryImpl;
+import com.backend.service.IQLDepartmentService;
+import com.entity.Department;
 
 import java.util.List;
 

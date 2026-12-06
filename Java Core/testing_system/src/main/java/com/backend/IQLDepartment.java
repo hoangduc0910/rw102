@@ -1,4 +1,4 @@
-package backend;
+package com.backend;
 
 public interface IQLDepartment {
     void hienThiDepartment();

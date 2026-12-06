@@ -1,11 +1,10 @@
-package backend.controller;
+package com.backend.controller;
 
-import backend.IQLAccount;
-import backend.service.IQLAccountService;
-import backend.service.impl.QLAccountServiceImpl;
-import entity.Account;
-import entity.Department;
-import entity.Position;
+import com.backend.service.IQLAccountService;
+import com.backend.service.impl.QLAccountServiceImpl;
+import com.entity.Account;
+import com.entity.Department;
+import com.entity.Position;
 
 import java.util.List;
 
@@ -54,5 +53,9 @@ public class QLAccountController {
 
     public boolean deleteIfExits(String userName) {
         return accountService.deleteIfExits(userName);
+    }
+
+    public String importCSV(String path) {
+        return accountService.importCSV(path);
     }
 }

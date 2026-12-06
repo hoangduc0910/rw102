@@ -1,4 +1,4 @@
-package entity;
+package com.entity;
 
 public enum PositionName {
     DEV,

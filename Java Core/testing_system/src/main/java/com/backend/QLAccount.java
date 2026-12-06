@@ -1,10 +1,10 @@
-package backend;
+package com.backend;
 
-import entity.Account;
-import entity.Department;
-import entity.Position;
-import entity.PositionName;
-import utils.JDBCUtils;
+import com.entity.Account;
+import com.entity.Department;
+import com.entity.Position;
+import com.entity.PositionName;
+import com.utils.JDBCUtils;
 
 import java.sql.*;
 import java.util.ArrayList;

@@ -1,17 +1,12 @@
-package frontend;
+package com.frontend;
 
-import backend.IQLAccount;
-import backend.IQLDepartment;
-import backend.QLAccount;
-import backend.QLDepartment;
-import backend.controller.QLAccountController;
-import backend.controller.QLDepartmentController;
-import entity.Account;
-import entity.Department;
-import entity.Position;
+import com.backend.controller.QLAccountController;
+import com.backend.controller.QLDepartmentController;
+import com.entity.Account;
+import com.entity.Department;
+import com.entity.Position;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class Function {
@@ -33,7 +28,7 @@ public class Function {
         System.out.printf("|%3s|%15s|%20s|%25s|%25s|%30s|\n", "id", "username", "full_name", "email", "pos_id", "dep_id");
         System.out.println("+---+---------------+--------------------+-------------------------+-------------------------+------------------------------+");
         for (Account acc: accounts){
-            System.out.printf("|%3s|%15s|%20s|%25s|%25s|%30s|\n", acc.getId(), acc.getUserName(), acc.getFullName(), acc.getEmail(), acc.getPosition(), acc.getDepartment());
+                System.out.printf("|%3s|%15s|%20s|%25s|%25s|%30s|\n", acc.getId(), acc.getUserName(), acc.getFullName(), acc.getEmail(), acc.getPosition(), acc.getDepartment());
         }
         System.out.println("+---+---------------+--------------------+-------------------------+-------------------------+------------------------------+");
     }
@@ -112,7 +107,7 @@ public class Function {
 
             boolean check = qlAccountController.deleteIfExits(userName);
             if (check){
-                System.err.println("Username đã tồn tại");
+                System.err.println("Username không tồn tại");
                 continue;
             }
             break;
@@ -234,8 +229,8 @@ public class Function {
                 System.out.println("sai định dạng");
                 continue;
             }
-            if (username.length() < 5 || username.length() > 50){
-                System.err.println("Username phải có độ dài từ 5 đến 50 ký tự");
+            if (email.length() < 5 || email.length() > 50){
+                System.err.println("email phải có độ dài từ 5 đến 50 ký tự");
                 continue;
             }
             boolean check = qlAccountController.exitsByEmail(email);
@@ -252,7 +247,7 @@ public class Function {
         Position position = null;
         while (true){
             System.out.println("Nhập position id");
-            System.out.println("+-----+--------------------+");
+            System.out.println("+-----+--------------------+ ");
             System.out.printf("|%5s|%20s|\n","ID","Name");
             System.out.println("+-----+--------------------+");
             for (Position pos: positions){
@@ -314,6 +309,14 @@ public class Function {
         }
     }
 
+    private void improtCSV() {
+        System.out.println("=== CHỨC NĂNG IMPORT ACCOUNT ===");
+        System.out.println("Nhập đường dẫn file CSV");
+        String path = sc.nextLine();
+        String message =  qlAccountController.importCSV(path);
+        System.out.println(message);
+    }
+
     public void menu(){
         Scanner sc = new Scanner(System.in);
 
@@ -329,7 +332,8 @@ public class Function {
             System.out.println("8. Xóa department theo tên");
             System.out.println("9. Cập nhật full name theo username");
             System.out.println("10. Cập nhật tên department theo id");
-            System.out.println("11 Thoát");
+            System.out.println("11 Import CSV");
+            System.out.println("12 Thoát");
             String choice = sc.nextLine();
             switch (choice){
                 case "1":
@@ -372,6 +376,9 @@ public class Function {
 //                    iql2.capNhatDepartmentTheoid();
                     break;
                 case "11":
+                    this.improtCSV();
+                    break;
+                case "12":
                     System.out.println("THOÁT.");
                     System.exit(0);
                     break;
@@ -380,4 +387,6 @@ public class Function {
             }
         }
     }
+
+
 }

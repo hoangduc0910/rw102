@@ -1,8 +1,8 @@
-package backend.repository;
+package com.backend.repository;
 
-import entity.Account;
-import entity.Department;
-import entity.Position;
+import com.entity.Account;
+import com.entity.Department;
+import com.entity.Position;
 
 import java.util.List;
 
@@ -26,4 +26,6 @@ public interface IQLAccountRepository {
     boolean exitsByEmail(String email);
 
     boolean deleteIfExits(String userName);
+
+    void createALl(List<Account> account);
 }

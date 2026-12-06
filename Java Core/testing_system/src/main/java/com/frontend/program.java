@@ -1,11 +1,4 @@
-package frontend;
-
-import backend.IQLAccount;
-import backend.IQLDepartment;
-import backend.QLAccount;
-import backend.QLDepartment;
-
-import java.util.Scanner;
+package com.frontend;
 
 public class program {
     public static void main(String[] args) {

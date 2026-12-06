@@ -1,6 +1,6 @@
-package backend.repository;
+package com.backend.repository;
 
-import entity.Department;
+import com.entity.Department;
 
 import java.util.List;
 
@@ -12,4 +12,6 @@ public interface IQLDepartmentRepository {
     boolean deleteDepartmentByName(String name);
 
     boolean updateDepById(int departmentId, String name);
+
+    Department findById(int Id);
 }

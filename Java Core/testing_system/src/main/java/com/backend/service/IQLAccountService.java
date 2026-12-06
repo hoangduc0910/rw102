@@ -1,8 +1,8 @@
-package backend.service;
+package com.backend.service;
 
-import entity.Account;
-import entity.Department;
-import entity.Position;
+import com.entity.Account;
+import com.entity.Department;
+import com.entity.Position;
 
 import java.util.List;
 
@@ -27,4 +27,5 @@ public interface IQLAccountService {
 
     boolean deleteIfExits(String userName);
 
+    String importCSV(String path);
 }

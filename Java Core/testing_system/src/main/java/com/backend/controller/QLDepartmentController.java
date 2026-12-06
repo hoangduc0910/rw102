@@ -1,10 +1,8 @@
-package backend.controller;
+package com.backend.controller;
 
-import backend.IQLDepartment;
-import backend.service.IQLDepartmentService;
-import backend.service.impl.QLDepartmentServiceImpl;
-import entity.Account;
-import entity.Department;
+import com.backend.service.IQLDepartmentService;
+import com.backend.service.impl.QLDepartmentServiceImpl;
+import com.entity.Department;
 
 import java.util.List;
 

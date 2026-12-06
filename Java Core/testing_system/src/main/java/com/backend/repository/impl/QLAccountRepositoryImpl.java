@@ -1,11 +1,11 @@
-package backend.repository.impl;
+package com.backend.repository.impl;
 
-import backend.repository.IQLAccountRepository;
-import entity.Account;
-import entity.Department;
-import entity.Position;
-import entity.PositionName;
-import utils.JDBCUtils;
+import com.backend.repository.IQLAccountRepository;
+import com.entity.Account;
+import com.entity.Department;
+import com.entity.Position;
+import com.entity.PositionName;
+import com.utils.JDBCUtils;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -70,8 +70,8 @@ public class QLAccountRepositoryImpl implements IQLAccountRepository {
                     "WHERE username Like ?";
             PreparedStatement statement = connection.prepareStatement(sql);
             statement.setString(1,"%" + name + "%");
-
             ResultSet resultSet = statement.executeQuery();
+
             while (resultSet.next()){
                 int id = resultSet.getInt("id");
                 String userName = resultSet.getString("username");
@@ -278,5 +278,32 @@ public class QLAccountRepositoryImpl implements IQLAccountRepository {
             JDBCUtils.closeConnection();
         }
         return true;
+    }
+
+    @Override
+    public void createALl(List<Account> accounts) {
+        try {
+            Connection connection = JDBCUtils.getConnection();
+            String sql = "INSERT INTO account (`username`, `full_name`, `email`, `department_id`, `position_id`) VALUES (?, ?, ?, ?, ?)";
+            PreparedStatement statement = connection.prepareStatement(sql);
+
+            for (Account account: accounts){
+                statement.setString(1, account.getUserName());
+                statement.setString(2,account.getFullName());
+                statement.setString(3, account.getEmail());
+                statement.setInt(4,account.getDepartment().getId());
+                statement.setInt(5,account.getPosition().getId());
+                statement.addBatch();
+            }
+
+
+
+
+            statement.executeBatch();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }finally {
+            JDBCUtils.closeConnection();
+        }
     }
 }

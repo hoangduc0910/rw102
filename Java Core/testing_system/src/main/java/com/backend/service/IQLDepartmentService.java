@@ -1,6 +1,6 @@
-package backend.service;
+package com.backend.service;
 
-import entity.Department;
+import com.entity.Department;
 
 import java.util.List;
 

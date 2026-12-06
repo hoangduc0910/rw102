@@ -1,8 +1,8 @@
-package backend.repository.impl;
+package com.backend.repository.impl;
 
-import backend.repository.IQLDepartmentRepository;
-import entity.Department;
-import utils.JDBCUtils;
+import com.backend.repository.IQLDepartmentRepository;
+import com.entity.Department;
+import com.utils.JDBCUtils;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -52,7 +52,6 @@ public class QLDepartmentRepositoryImpl implements IQLDepartmentRepository {
             statement.setString(1, "%" + name + "%");
 
             ResultSet resultSet = statement.executeQuery();
-
             while (resultSet.next()){
                 int id = resultSet.getInt("department_id");
                 String departmentName = resultSet.getString("department_name");
@@ -106,5 +105,30 @@ public class QLDepartmentRepositoryImpl implements IQLDepartmentRepository {
 
 
         return false;
+    }
+
+    @Override
+    public Department findById(int Id) {
+        Connection connection = null;
+        //Tạo kết nối đến database
+        try {
+            connection = JDBCUtils.getConnection();
+            String sql = "SELECT * FROM department where department_id = ?";
+            PreparedStatement statement = connection.prepareStatement(sql);
+            statement.setInt(1, Id);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()){
+                int id = resultSet.getInt("department_id");
+                String name = resultSet.getString("department_name");
+                Department department = new Department(id, name);
+                return department;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }finally {
+            JDBCUtils.closeConnection();
+        }
+            return null;
     }
 }
