@@ -1,8 +1,11 @@
 
 
 var idUpdate = -1;  //Lưu giá trị id cần update
+var URL = "http://localhost:8080/api/v1/accounts";
 
 loadTable();
+loadDepartments();
+loadPositions();
 
 
 //Hiển thị icon theo giá trị của theme trong localstorage
@@ -15,8 +18,43 @@ loadTable();
         $("html").attr("data-theme", "dark");
     } else {
         $("#themeId").append(`<i class="fa fa-sun-o" style="font-size:24px"></i>`);
+        $("html").attr("data-theme", "light");
     }
 
+    function loadDepartments(){
+        //call api để lấy danh sách department
+        $.ajax({
+            type: "GET",
+            url: "http://localhost:8080/api/v1/departments",
+            dataType: "JSON",
+            success: function (response) {
+                $("#inputDepartmentName").empty();
+                for (var i = 0; i < response.length; i++){
+                    $("#inputDepartmentName").append(
+                        `<option value="${response[i].id}">${response[i].name}</option>`);
+                }
+            }
+        });
+    }
+
+    function loadPositions(){
+        //call api để lấy danh sách department
+        $.ajax({
+            type: "GET",
+            url: "http://localhost:8080/api/v1/positions",
+            dataType: "JSON",
+            success: function (response) {
+                $("#inputPositionName").empty();
+                for (var i = 0; i < response.length; i++){
+                    $("#inputPositionName").append(
+                        `<option value="${response[i].id}">${response[i].name}</option>`);
+                }
+            }
+        });
+    }
+
+
+    //jqclick
     $("#themeId").click(function (e) { 
         var currentTheme = localStorage.getItem("theme");
         if (currentTheme === "light" || currentTheme == null) {
@@ -83,9 +121,8 @@ function loadTable() {
     //jqAjax
     $.ajax({
         type: "GET",
-        url: "https://6b0188641c637a569e5321b4.mockapi.io/api/v1/account",
-        // data: "data",//dùng cho creat+update
-        dataType: "JSON",
+        url: URL,
+        dataType: "JSON",   
         success: function (response) {  //response: dữ liệu trả ra
             var filteredAccounts = response;
 $(".account-table-body").empty(); // xóa hết nội dung trong tbody
@@ -93,9 +130,10 @@ $(".account-table-body").empty(); // xóa hết nội dung trong tbody
         $(".account-table-body").append(`<tr>   
                 <td>${filteredAccounts[i].id}</td>
                 <td>${filteredAccounts[i].username}</td>
+                <td>${filteredAccounts[i].fullName}</td>
                 <td>${filteredAccounts[i].email}</td>
-                <td>${filteredAccounts[i].departmentName}</td>
-                <td>${filteredAccounts[i].positionName}</td>
+                <td>${filteredAccounts[i].departmentName != null ? filteredAccounts[i].departmentName :"-"}</td>
+                <td>${filteredAccounts[i].positionName != null ? filteredAccounts[i].positionName :"-"}</td>
                     <!-- bs3-button + màu tương ứng: tạo button nhanh -->
                     <td> 
                     <a class="btn btn-primary" data-toggle="modal" href='#modal-id' onclick = "editAccount(${filteredAccounts[i].id})">
@@ -119,8 +157,8 @@ $(".account-table-body").empty(); // xóa hết nội dung trong tbody
         //call api để xóa dữ liệu
         $.ajax({
             type: "DELETE",
-            url: "https://6b0188641c637a569e5321b4.mockapi.io/api/v1/account/"+id,
-            dataType: "JSON",
+            url: URL+"/"+id,
+            // dataType: "JSON",
             success: function (response) {
                 loadTable(); // load lại danh sách account  
                 alert("Xóa thành công")  
@@ -133,23 +171,25 @@ $(".account-table-body").empty(); // xóa hết nội dung trong tbody
 function create(){
     //Lấy dữ liệu từ input
     var v_username = $("#inputUsername").val();
+    var v_fullName = $("#inputFullname").val();
     var v_email = $("#inputEmail").val();
-    var v_departmentName = $("#inputDepartmentName").val();
-    var v_positionName = $("#inputpositionName").val();
+    var v_departmentId = $("#inputDepartmentName").val();
+    var v_positionId = $("#inputPositionName").val();
 
     //Tạo ra 1 object
     var newAccount = {
         // id: ++id   , //tăng id lên 1
         username: v_username,
+        fullName: v_fullName,
         email: v_email,
-        departmentName: v_departmentName,
-        positionName: v_positionName
+        departmentId: v_departmentId,
+        positionId: v_positionId    
     }
 
     //call api tạo account
     $.ajax({
         type: "POST",
-        url: "https://6b0188641c637a569e5321b4.mockapi.io/api/v1/account",
+        url: URL,
         data: JSON.stringify(newAccount),//chuyển object -> json
         contentType: "application/json",
         success: function (response) {
@@ -174,13 +214,14 @@ function editAccount(id){
     //call api để tìm ra account tương ứng
     $.ajax({
         type: "GET",
-        url: "https://6b0188641c637a569e5321b4.mockapi.io/api/v1/account/"+id,
+        url: URL+"/"+id,
         dataType: "JSON",
         success: function (response) {
             $("#inputUsername").val(response.username);
+            $("#inputFullname").val(response.fullName);
             $("#inputEmail").val(response.email);
-            $("#inputDepartmentName").val(response.departmentName);
-            $("#inputpositionName").val(response.positionName);
+            $("#inputDepartmentName").val(response.departmentId);
+            $("#inputPositionName").val(response.positionId);
         },
         error: function(err){
             alert("Account not found");
@@ -194,6 +235,7 @@ function editAccount(id){
 function update(){
     //Lấy dữ liệu từ input
     var v_username = $("#inputUsername").val();
+    var v_fullName = $("#inputFullname").val();
     var v_email = $("#inputEmail").val();
     var v_departmentName = $("#inputDepartmentName").val();
     var v_positionName = $("#inputpositionName").val();
@@ -201,6 +243,7 @@ function update(){
     var updateAccount = {
         // id: ++id   , //tăng id lên 1
         username: v_username,
+        fullName: v_fullName,
         email: v_email,
         departmentName: v_departmentName,
         positionName: v_positionName
@@ -210,7 +253,7 @@ function update(){
     //call api update account
     $.ajax({
         type: "PUT",
-        url: "https://6b0188641c637a569e5321b4.mockapi.io/api/v1/account/"+ idUpdate,
+        url: URL+"/"+ idUpdate,
         data: JSON.stringify(updateAccount),//chuyển object -> json
         contentType: "application/json",
         success: function (response) {
@@ -231,9 +274,10 @@ function update(){
 
 function resetModal(){
     $("#inputUsername").val("");
+    $("#inputFullname").val("");
     $("#inputEmail").val("");
-    $("#inputDepartmentName").val("");
-    $("#inputpositionName").val("");
+    loadDepartments;
+    loadPositions;
     idUpdate = -1;
 }
 

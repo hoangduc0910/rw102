@@ -5,10 +5,10 @@ import lombok.*;
 
 @Entity
 @Table(name = "account")
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
+    @Getter
+    @Setter
+    @AllArgsConstructor
+    @NoArgsConstructor
 @ToString
 public class Account {
 
@@ -33,4 +33,7 @@ public class Account {
     @ManyToOne
     @JoinColumn(name = "position_id")
     private Position position;
+
+
+
 }
