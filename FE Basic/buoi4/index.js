@@ -2,7 +2,10 @@
 
 var idUpdate = -1;  //Lưu giá trị id cần update
 var URL = "http://localhost:8080/api/v1/accounts";
-
+var page = 1;//trang htai
+var sortOrder = "asc";//mặc định là sx tăng dần
+var sortColumn = "";//cột đang được sxep
+var sort = "";
 loadTable();
 loadDepartments();
 loadPositions();
@@ -98,33 +101,24 @@ loadPositions();
                 </td>
             </tr>  id="account-table-body    */
 
-function loadTable() {
-    // //jqValGet:  Lấy giá trị của 1 phần tử nào đó
-    // var searchValue = $("#inputSearch").val();
-    // var filteredAccounts = []; //mảng chứa các account được lọc theo gtri tìm kiếm
-    // if(searchValue){
-    //     filteredAccounts = accounts.filter(function(account){
-    //     return (
-    //         account.username.includes(searchValue) ||
-    //         account.email.includes(searchValue) ||
-    //         account.departmentName.includes(searchValue) ||
-    //         account.positionName.includes(searchValue)
-    //         );
-    //     });
-    // }else{
-    //     filteredAccounts = accounts; //ko có giá trị tìm kiếm thì lấy tất cả account
-    // }
-        
+function loadTable(v_page) {
     var filteredAccounts = [];
+    var urlSearch = URL;
+    var size = $("#inputSize").val();
     //call api để lấy ra ds account
+    if(v_page != null){
+        page = v_page;
+    }
 
+    urlSearch = URL + `?page=${page}&size=${size}&sort=${sort}`; 
+    
     //jqAjax
     $.ajax({
         type: "GET",
-        url: URL,
+        url: urlSearch,
         dataType: "JSON",   
         success: function (response) {  //response: dữ liệu trả ra
-            var filteredAccounts = response;
+            var filteredAccounts = response.content;
 $(".account-table-body").empty(); // xóa hết nội dung trong tbody
     for (var i = 0; i < filteredAccounts.length; i++){
         $(".account-table-body").append(`<tr>   
@@ -145,10 +139,50 @@ $(".account-table-body").empty(); // xóa hết nội dung trong tbody
                 </td>
             </tr>`);
             }
-            
+            //Hiển thị phân trang
+            $(".pagination").empty();
+            $(".pagination").append(`<li><a href="#">&laquo;</a></li>`);
+            for (let i = 0; i < response.totalPages; i++) {
+                $(".pagination").append(`<li><a href="#" onclick= "loadTable(${i+1})" >${i+1}</a></li>`);
+            }
+            $(".pagination").append(`<li><a href="#">&raquo;</a></li>`);
+
+            //Hiển thị size
+            $("#inputSize").val(response.size);
         }
     });     
-}           
+}       
+
+
+            //Khi thay đổi size thì load lại ds account
+            //jqchange
+            $("#inputSize").change(function (e) { 
+                loadTable(1);
+            });
+
+
+        
+        $("th").click(function (e) {
+            var colName = $(this).text();
+            //tên cột $(this).text()
+            if(sortColumn != $(this).attr("id")){
+            //click vào cột lần đầu tiên thì sx tăng dần
+            sortOrder = "asc";
+            sortColumn = $(this).attr("id");
+            }else{
+                //click lần thứ 2 sx giảm dần
+                sortOrder = sortOrder === "asc"? "desc" : "asc";
+            }
+            $(this).empty();//xóa hết nd trong th
+            $(".sort-icon").hide();
+            $(this).append(colName); // thêm lại tên cột
+            $(this).append(`<span 
+                 class=" sort-icon glyphicon 
+                glyphicon-triangle-${sortOrder === "asc" ?
+                     "top" : "bottom"}" aria-hidden="true"></span>`);
+          sort = sortColumn + "," + sortOrder;
+          loadTable(null);
+        });    
 
 
     function deleteAccount(id) {

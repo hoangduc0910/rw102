@@ -27,12 +27,12 @@ public class AccountDTO {
         this.username = account.getUsername();
         this.fullName = account.getFullName();
         this.email = account.getEmail();
-        if (Objects.nonNull(account.getDepartment())){
-            this.departmentName = account.getDepartment().getName();
-        }
-        if (Objects.nonNull(account.getPosition())){
-            this.positionName = account.getPosition().getName().toString();
-        }
+//        if (Objects.nonNull(account.getDepartment())){
+//            this.departmentName = account.getDepartment().getName();
+//        }
+//        if (Objects.nonNull(account.getPosition())){
+//            this.positionName = account.getPosition().getName().toString();
+//        }
         if (Objects.nonNull(account.getDepartment())){
             this.departmentId = account.getDepartment().getId();
             this.departmentName = account.getDepartment().getName();

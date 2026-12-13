@@ -9,7 +9,10 @@ import com.vti.testing_system.repository.IAccountRepository;
 import com.vti.testing_system.repository.IDepartmentRepository;
 import com.vti.testing_system.repository.IPositionRepository;
 import com.vti.testing_system.service.IAccountService;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -27,25 +30,23 @@ public class AccountServiceImpl implements IAccountService {
     @Autowired
     private IPositionRepository positionRepository;
 
+    @Autowired
+    private ModelMapper modelMapper;
+
     @Override
-    public List<AccountDTO> findAll() {
-//        List<AccountDTO> accountDTOS = new ArrayList<>();
-//        List<Account> accounts = accountRepository.findAll();
-//        //Chuyển từ list account sang list dto
-//        for (Account account: accounts){
-//            AccountDTO dto = new AccountDTO(account);
-//            //thêm vào ds accountDTO
-//            accountDTOS.add(dto);
-//        }
-//        return accountDTOS;
-        return accountRepository.findAll().stream().map(acc -> new AccountDTO(acc)).toList();
-    }
+    public Page<AccountDTO> findAll(Pageable pageable) {
+        //tìm các ptu theo phân trang
+        Page<Account> accountPage = accountRepository.findAll(pageable);
+        //Chuyển từ page<account> -> page<accountDTO>
+        return accountPage.map(acc -> modelMapper.map(acc, AccountDTO.class));
+
+        }
 
     @Override
     public AccountDTO findById(Integer id) {
         Account account =  accountRepository.findById(id).orElse(null);
         if (Objects.nonNull(account)){
-            AccountDTO dto = new AccountDTO(account);
+            AccountDTO dto = modelMapper.map(account, AccountDTO.class);
             return dto;
             }
         return null;
@@ -54,7 +55,9 @@ public class AccountServiceImpl implements IAccountService {
     @Override
     public List<AccountDTO> findByUsername(String username) {
         List<Account> accounts = accountRepository.findByUsernameContains(username);
-        List<AccountDTO> accountDTOS = accounts.stream().map(acc -> new AccountDTO(acc)).toList();
+        List<AccountDTO> accountDTOS = accounts.stream()
+                .map(acc -> modelMapper.map(acc, AccountDTO.class))
+                .toList();
         return accountDTOS;
     }
 

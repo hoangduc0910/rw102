@@ -6,6 +6,8 @@ import com.vti.testing_system.entity.Department;
 import com.vti.testing_system.form.AccountForm;
 import com.vti.testing_system.service.IAccountService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,9 +18,10 @@ public class AccountController {
     @Autowired
     private IAccountService accountService;
 
+    //lấy ra toàn bộ theo phân trang
     @GetMapping("api/v1/accounts")
-    public List<AccountDTO> findAll() {
-        return accountService.findAll();
+    public Page<AccountDTO> findAll(Pageable pageable) {
+        return accountService.findAll(pageable);
     }
 
     @GetMapping("api/v1/accounts/{acc-id}") //localhost:8080/api/v1/accounts/1

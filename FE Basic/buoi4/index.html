@@ -53,15 +53,27 @@
             </div>
             
     </form>
-    
+
+    <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1">
+        <select name="Size" id="inputSize" class="form-control">
+            <option value="5"> 5 </option>
+            <option value="10"> 10 </option>
+            <option value="15"> 15 </option>
+            <option value="20"> 20 </option>
+        </select>
+        
+    </div>
+
+
+    <!-- <span class="glyphicon glyphicon-triangle-top" aria-hidden="true"></span> -->
         <!-- bs3-table: tạo table nhanh -->
     <table class="table table-hover">
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Username</th>
-                <th>Full Name</th>
-                <th>Email</th>
+                <th id = "id">ID</th>
+                <th id = "username">Username</th>
+                <th id = "fullName">Full Name</th>
+                <th id = "email">Email</th>
                 <th>Department Name</th>
                 <th>Position Name</th>
                 <th>Action</th>
@@ -71,6 +83,20 @@
             <!-- vtri này sẽ được đưa dữ liệu từ index.js vào  -->
         </tbody>
     </table>
+
+    <!-- bs3-pagination:tạo phân trang nhanh -->
+    
+    <ul class="pagination"
+    style="display: flex; justify-content: center;";>
+        <!-- <li><a href="#">&laquo;</a></li>
+        <li><a href="#">1</a></li>
+        <li><a href="#">2</a></li>
+        <li><a href="#">3</a></li>
+        <li><a href="#">4</a></li>
+        <li><a href="#">5</a></li> -->
+        <!-- <li><a href="#">&raquo;</a></li> -->
+    </ul>
+    
 
     <!-- bs3-modal: tạo 1 màn hình popup -->
     
